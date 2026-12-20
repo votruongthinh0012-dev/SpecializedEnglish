@@ -1,0 +1,73 @@
+import type { Difficulty, MCQItem } from "../types";
+
+const SOURCE = "2011 câu Chuyên Anh · Chuyên Anh Tutorials";
+
+function q(
+  sourceNumber: number,
+  question: string,
+  options: string[],
+  answer: number,
+  explanation: string,
+  topic: string,
+  difficulty: Difficulty = "Nâng cao",
+): MCQItem {
+  return {
+    id: `2011-${String(sourceNumber).padStart(4, "0")}`,
+    question,
+    options,
+    answer,
+    explanation,
+    category: "Grammar",
+    topic,
+    difficulty,
+    source: SOURCE,
+    sourceNumber,
+  };
+}
+
+// Các câu 1–43 được số hóa từ phần Lexico-Grammar của tài liệu gốc.
+export const mcq2011: MCQItem[] = [
+  q(1, "Not until the final whistle blew _____ that they had qualified for the World Cup.", ["the players did realise", "did the players realise", "realised the players", "the players realised"], 1, "Not until đứng đầu câu nên mệnh đề chính phải đảo trợ động từ: did + the players + realise. Mệnh đề sau not until giữ trật tự thường.", "Đảo ngữ"),
+  q(2, "Had the forecast been accurate, we _____ the hike last Saturday.", ["had not cancelled", "will not have cancelled", "would not cancel", "would not have cancelled"], 3, "Had the forecast been accurate là điều kiện loại 3 đảo ngữ. Mệnh đề chính nói kết quả trái quá khứ: would not have cancelled.", "Câu điều kiện"),
+  q(3, "It is essential that every applicant _____ a certified copy of their transcript.", ["submitting", "submitted", "submit", "will submit"], 2, "Sau It is essential that dùng thể giả định: chủ ngữ + động từ nguyên mẫu không 'to' cho mọi ngôi. Vì vậy dùng submit.", "Subjunctive"),
+  q(4, "_____ the documents carefully, the lawyer advised her client not to sign.", ["Having examined", "To have examined", "Examined", "Having been examined"], 0, "The lawyer là ngườii chủ động xem hồ sơ và việc này xảy ra trước khi khuyên thân chủ, nên dùng perfect participle chủ động Having examined.", "Rút gọn mệnh đề"),
+  q(5, "The professor, _____ research on coral reefs has won international acclaim, will give the keynote speech.", ["of which", "whose", "who", "whom"], 1, "Whose thay cho 'the professor's' và đứng trước danh từ research để chỉ sở hữu. Of which thường dùng cho vật, không tự nhiên ở đây.", "Đại từ quan hệ"),
+  q(6, "Thanks for writing the report last night, but you _____ it; I had already finished it myself.", ["couldn't have written", "mustn't have written", "needn't have written", "didn't need writing"], 2, "Needn't have written = đã viết nhưng thực ra không cần viết. Điều này khớp việc ngườii nói đã tự hoàn thành báo cáo trước đó.", "Động từ khuyết thiếu", "Chuyên sâu"),
+  q(7, "I'd rather you _____ my phone without asking from now on.", ["don't use", "not using", "hadn't used", "didn't use"], 3, "Would rather + chủ ngữ khác + quá khứ đơn diễn tả mong muốn ở hiện tại/tương lai. Vế phủ định là didn't use.", "Quá khứ giả định"),
+  q(8, "It's high time the council _____ something about the traffic congestion in the city centre.", ["did", "does", "do", "has done"], 0, "Sau It's high time + S dùng quá khứ đơn để nói đã đến lúc cần hành động. Chủ ngữ the council không làm động từ chia hiện tại.", "Quá khứ giả định"),
+  q(9, "So severe _____ that the coastal road was closed for a week.", ["did the storm damage", "the storm damage was", "was the storm damage", "had the storm damage"], 2, "Cấu trúc So + adjective + be + S + that. 'Storm damage' là danh từ (thiệt hại do bão), nên cần was the storm damage.", "Đảo ngữ", "Chuyên sâu"),
+  q(10, "No sooner had the curtain risen _____ the fire alarm went off.", ["when", "than", "that", "then"], 1, "Cặp liên kết cố định là no sooner … than. Hardly/scarcely mới thường đi với when.", "Đảo ngữ"),
+  q(11, "Hardly had we sat down to dinner _____ the doorbell rang.", ["when", "so", "that", "than"], 0, "Hardly had + S + V3/ed + when + S + V2/ed là cấu trúc 'vừa mới … thì'.", "Đảo ngữ"),
+  q(12, "The suspect is believed _____ the country under a false name last month.", ["leaving", "to leave", "having left", "to have left"], 3, "Việc rờii khỏi đất nước xảy ra trước niềm tin hiện tại, nên sau is believed dùng to have left (perfect infinitive).", "Perfect infinitive"),
+  q(13, "_____ he tried, he could not get the old engine to start.", ["Much as hard", "However hard", "How hard", "Whatever hard"], 1, "However + trạng từ + S + V = dù … đến đâu. 'However hard he tried' là trật tự đúng.", "Mệnh đề nhượng bộ"),
+  q(14, "_____ I admire her talent, I cannot condone her behaviour towards the junior staff.", ["Even so", "Despite", "Albeit", "Much as"], 3, "Much as + S + V = mặc dù rất/dù thừa nhận. Despite cần danh từ/V-ing; albeit không đứng trước mệnh đề đầy đủ theo cách này.", "Mệnh đề nhượng bộ", "Chuyên sâu"),
+  q(15, "The more you practise, _____ you will become on stage.", ["the more confident", "the confident more", "more confident", "the most confident"], 0, "So sánh kép: The + comparative + mệnh đề, the + comparative + mệnh đề. Confident có dạng so sánh more confident.", "So sánh kép"),
+  q(16, "She would have been promoted last year _____ her frequent absences.", ["owing to", "instead of", "but for", "in case of"], 2, "But for + danh từ = nếu không vì, phù hợp với kết quả giả định trái quá khứ would have been promoted.", "Câu điều kiện"),
+  q(17, "The bridge, _____ in 1890, is still in daily use.", ["building", "having built", "built", "to build"], 2, "Cây cầu được xây nên dùng quá khứ phân từ built để rút gọn mệnh đề quan hệ bị động 'which was built in 1890'.", "Rút gọn mệnh đề"),
+  q(18, "Only after the results had been independently verified _____ to the press.", ["they had been released", "released they were", "they were released", "were they released"], 3, "Only after đứng đầu gây đảo ngữ ở mệnh đề chính. Cụm bị động were released đảo thành were they released.", "Đảo ngữ"),
+  q(19, "Little _____ that his decision would change the company's fortunes so dramatically.", ["did he suspect", "he did suspect", "he suspected", "suspected he"], 0, "Trạng từ phủ định/hạn định Little đứng đầu câu cần đảo trợ động từ: Little did he suspect = anh ấy chẳng ngờ.", "Đảo ngữ"),
+  q(20, "_____ any further assistance, please do not hesitate to contact our customer service team.", ["Were you requiring", "Should you require", "Had you required", "If you should required"], 1, "Should you require là cách đảo lịch sự của If you should require, nói về khả năng trong tương lai. Sau should dùng nguyên mẫu require.", "Câu điều kiện"),
+  q(21, "_____ for her quick thinking, the child might have drowned.", ["Unless it had been", "Had it not been", "Had not it been", "If it had been"], 1, "Had it not been for = nếu không nhờ. Khi lược if, had đứng trước chủ ngữ it và not đứng sau chủ ngữ.", "Câu điều kiện", "Chuyên sâu"),
+  q(22, "The manager insisted on _____ informed of every change to the schedule.", ["to be kept", "be kept", "being kept", "keeping"], 2, "Sau giới từ on cần V-ing. Manager là ngườii được thông báo nên dùng danh động từ bị động being kept informed.", "Danh động từ"),
+  q(23, "I distinctly remember _____ the door before I left, so someone else must have opened it.", ["locking", "to have locked", "to lock", "having been locked"], 0, "Remember + V-ing diễn tả nhớ một việc đã làm. Chủ ngữ I chủ động khóa cửa nên dùng locking.", "Danh động từ"),
+  q(24, "Don't forget _____ the plants while I'm away on holiday.", ["water", "watering", "to have watered", "to water"], 3, "Forget + to V = không quên thực hiện việc cần làm trong tương lai. Forget + V-ing là quên một việc đã xảy ra.", "Động từ nguyên mẫu"),
+  q(25, "The experiment _____ by the time the funding was withdrawn.", ["has already been completed", "had already completed", "had already been completed", "was already completing"], 2, "Thí nghiệm hoàn thành trước mốc quá khứ 'funding was withdrawn', đồng thờii experiment được hoàn thành nên dùng quá khứ hoàn thành bị động.", "Thì quá khứ hoàn thành"),
+  q(26, "By next June, she _____ at the hospital for a decade.", ["has been working", "would work", "will be working", "will have been working"], 3, "By next June + khoảng thờii gian for a decade chỉ quá trình kéo dài đến mốc tương lai, dùng tương lai hoàn thành tiếp diễn.", "Thì tương lai"),
+  q(27, "The children were made _____ their rooms before they were allowed out.", ["to tidy", "tidy", "tidying", "tidied"], 0, "Make + O + V ở chủ động nhưng chuyển sang bị động thành be made + to V. Vì vậy cần to tidy.", "Câu sai khiến"),
+  q(28, "I had my car _____ at the garage yesterday.", ["service", "serviced", "servicing", "to service"], 1, "Cấu trúc have something done: have + my car + serviced, nghĩa là đưa xe đi bảo dưỡng.", "Câu sai khiến"),
+  q(29, "She got her brother _____ her with the move.", ["to help", "helped", "help", "to helping"], 0, "Get + somebody + to V = thuyết phục/nhờ ai làm gì. Phân biệt với have somebody do.", "Câu sai khiến"),
+  q(30, "There's no point _____ about something you can't change.", ["worry", "worrying", "to worry", "in worry"], 1, "There is no point (in) + V-ing. Giới từ in có thể lược bỏ nhưng danh động từ worrying phải giữ.", "Cấu trúc cố định"),
+  q(31, "It was not until 1928 _____ penicillin was discovered.", ["which", "since", "when", "that"], 3, "Câu chẻ It was not until + mốc thờii gian + that + mệnh đề. Liên từ bắt buộc trong mẫu này là that.", "Câu chẻ"),
+  q(32, "What the residents objected to _____ the complete lack of consultation.", ["were", "had", "was", "being"], 2, "Mệnh đề danh từ What the residents objected to đóng vai trò một chủ ngữ số ít; phần bổ nghĩa là the complete lack, nên dùng was.", "Hòa hợp chủ vị"),
+  q(33, "Neither the director nor the actors _____ aware of the last-minute change.", ["was", "has been", "were", "is"], 2, "Với neither … nor, động từ hòa hợp với chủ ngữ gần nhất là the actors (số nhiều); bối cảnh quá khứ nên dùng were.", "Hòa hợp chủ vị"),
+  q(34, "A number of residents _____ complained about the noise from the construction site.", ["was", "is", "has", "have"], 3, "A number of + danh từ số nhiều = nhiều … và đi với động từ số nhiều. Have complained là hiện tại hoàn thành phù hợp.", "Hòa hợp chủ vị"),
+  q(35, "The number of applicants for the scholarship _____ risen sharply this year.", ["are", "has", "were", "have"], 1, "The number of = số lượng … được xem là số ít, khác a number of. Vì có risen nên cần trợ động từ has.", "Hòa hợp chủ vị"),
+  q(36, "Each of the candidates _____ given ten minutes to present their proposal.", ["was", "have been", "are", "were"], 0, "Each là chủ ngữ số ít. Cấu trúc bị động was given phù hợp với sự kiện đã diễn ra.", "Hòa hợp chủ vị"),
+  q(37, "Economics _____ the subject I found most demanding at university.", ["have been", "are", "was", "were"], 2, "Tên môn học Economics tuy có đuôi -s nhưng là danh từ số ít. Bối cảnh at university trong quá khứ nên dùng was.", "Hòa hợp chủ vị"),
+  q(38, "The police _____ still investigating the cause of the incident.", ["are", "is", "has", "was"], 0, "Police là danh từ tập hợp luôn đi với động từ số nhiều khi chỉ lực lượng cảnh sát, nên dùng are investigating.", "Hòa hợp chủ vị"),
+  q(39, "Ten kilometres _____ a long way to walk in this heat.", ["are", "were", "have been", "is"], 3, "Khoảng cách được xem như một lượng duy nhất nên dùng động từ số ít: Ten kilometres is a long way.", "Hòa hợp chủ vị"),
+  q(40, "He talks as if he _____ everything about the case, but in fact he knows very little.", ["had been knowing", "knew", "is knowing", "has known"], 1, "As if + quá khứ đơn diễn tả điều trái với hiện tại. Know là động từ chỉ trạng thái nên không dùng dạng tiếp diễn.", "Quá khứ giả định"),
+  q(41, "I wish I _____ to the concert last night; everyone says it was brilliant.", ["had gone", "have gone", "would go", "went"], 0, "Wish + quá khứ hoàn thành diễn tả tiếc nuối về việc không xảy ra trong quá khứ, cụ thể là last night.", "Câu ước"),
+  q(42, "If only the neighbours _____ that loud music every night!", ["don't keep playing", "wouldn't keep playing", "haven't kept playing", "won't keep playing"], 1, "If only + wouldn't + V diễn tả mong muốn ai đó ngừng thói quen khó chịu lặp lại. Cấu trúc này thể hiện bực bội ở hiện tại.", "Câu ước"),
+  q(43, "_____ the heavy rain, the match went ahead as planned.", ["Although", "Whereas", "Nevertheless", "Notwithstanding"], 3, "Notwithstanding là giới từ = mặc dù, có thể đứng trước cụm danh từ the heavy rain. Although/whereas cần mệnh đề; nevertheless là trạng từ liên kết.", "Liên kết nhượng bộ", "Chuyên sâu"),
+];
